@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Safe guard against libraries or environment scripts trying to assign to window.fetch
+      // in restricted iframe environments where fetch might be a getter-only property.
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var customFetch = originalFetch;
+          
+          function defineOn(obj) {
+            Object.defineProperty(obj, 'fetch', {
+              get: function() {
+                return customFetch;
+              },
+              set: function(val) {
+                customFetch = val;
+              },
+              configurable: true,
+              enumerable: true
+            });
+          }
+
+          try {
+            defineOn(window);
+          } catch (err) {
+            if (typeof Window !== 'undefined' && Window.prototype) {
+              defineOn(Window.prototype);
+            }
+          }
+        } catch (e) {
+          console.warn("Could not safe-guard window.fetch:", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

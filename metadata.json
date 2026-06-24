@@ -1,0 +1,6 @@
+{
+  "name": "Gerador de Legendas Dinâmicas",
+  "description": "Um gerador de legendas dinâmicas a partir de áudio, com opções de edição em tempo real, destaque de palavras e exportação de legenda ou vídeo transparente.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
